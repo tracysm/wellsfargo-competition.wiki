@@ -22,7 +22,7 @@ The labels I used are:
 3. Money- A kind of vague label but includes anything to do with checks, deposits, ATMs, withdrawals, cash, etc.  
 4. Service- Anything to do with phone calls with a bank employee, long/short phone calls, long/short wait time, negative/positive comments about employees, responses from service back to customer, etc.  
 5. Fraud- Anything about money being taken out that wasn't supposed to, cards being compromised, fraud notifications, etc. Almost all fraud labels are negative.  
-6. Job- Anything to do with a specific bank at a specific location or someone being hired/having an interview at a place.
+6. Job- Anything to do with a specific bank at a specific location or someone being hired/having an interview at a place.  
 7. Promo- promoting a specific bank, building of bank, area bank is in, etc. Mostly positive comments.  
 So, to do this my group put 1000 statements about the Banks into a google document and went and read all 1000 of them and labeled them according to what we thought they would create. I think with more time this would've maybe worked if we could fix the code and maybe label more.  
 Instead, because this didn't work I used key words to pull specific statements out of the codes.  
