@@ -1,0 +1,1 @@
+Welcome to Bank B's Page!
