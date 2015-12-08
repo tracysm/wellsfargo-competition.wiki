@@ -11,10 +11,11 @@ Bank B has the highest of all Bank's in the area of fraud. This is common for mo
 Below, you can see some of the code used to create these positive and negative graphs.  
    
 ```
-R 
+
 # This scans through data for positive and negative characters
 pos <- scan('positive-words.txt',what='character',comment.char=';')
 neg <- scan('negative-words.txt',what='character',comment.char=';')
+
 # barplot of average very positive
 label_pos = ddply(scores, .(label), summarise, mean_pos=mean(very.pos))
 label_pos$labels <- reorder(label_pos$label, label_pos$mean_pos)
