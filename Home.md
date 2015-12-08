@@ -2,7 +2,7 @@
 In this Wells Fargo Competition we were to separate the comments from the data we received from Wells Fargo that was online statements involving 4 Banks- **Bank A, Bank B, Bank C, and Bank D** from Twitter and Facebook.. Then, each was to be separated into **positive** or **negative** so it could be visible which bank had the most positive statements about it and which had the most negative statements about it. In society today, the internet and everything posted online is very important. A negative or positive statement about a bank can spread MUCH faster on social media rather than just spreading it by mouth. Different companies have to take this into consideration when trying to fix problems, understand the way their customers think about them, and understand how to attract more customers. The point of this website is to help companies understand what certain things about the companies are said in a positive or negative way and to help predict in the future what will be said, and what can be fixed.  
 This specific plot graph below shows the positive sentiment scores from each Bank. The higher the score, the more positive things said about the bank- **Bank A ** being the highest. Also, here is some of the code used to create the plot graph.  
 ```
-R meanscore = tapply(scores$score, scores$label, mean)
+ meanscore = tapply(scores$score, scores$label, mean)
 df.plot = data.frame(label=names(meanscore), meanscore=meanscore)
 df.plot$labels <- reorder(df.plot$label, df.plot$meanscore)
 
@@ -12,9 +12,9 @@ ggplot(df.plot, aes(x = factor(labels), y = meanscore, fill=labels)) +
   labs(title = "Topics's Average Sentiment Score") + 
   xlab('Topic') + ylab('Average Score')  
 ```
-![Average Sentiment](http://imgur.com/DQ3hz4P)
+![Average Sentiment](http://i.imgur.com/DQ3hz4P.png)
 Above is just the average sentiment score.. below is the negative sentiment score, putting **Bank B** at the highest, or the most negative comments.   
-![Average Neg Sentiment](http://imgur.com/vXfxtHu)  
+![Average Neg Sentiment](http://i.imgur.com/vXfxtHu.png)  
 Another thing we did that may have worked better if we had more time is labeling a random 1000, out of the hundreds of thousands of comments, by hand.  
 The labels I used are:  
 1. Spam- Spam will be taken out of the coding because it is unnecessary and not helpful in predicting whether someone will say something positive or negative about a bank.  
@@ -38,25 +38,26 @@ These, instead of the labels, made it much more specific because instead of tryi
 ![Average Sentiment Scores with Special Topics](http://i.imgur.com/F859mU9.png)  
 This is the code of how to find the average sentiment score of all the banks and how to split up the data with the code words.  
 ```
-R  #Topics's Sentiment Scores
-ggplot(scores, aes(x=label, y=score, group=label)) +
-  geom_boxplot(aes(fill=label)) +
+# boxplot
+library(ggplot2)
+#Bank's Sentiment Scores
+ggplot(scores, aes(x=bankid, y=score, group=bankid)) +
+  geom_boxplot(aes(fill=bankid)) +
   scale_fill_manual(values=cols) +
   geom_jitter(colour="gray40",position=position_jitter(width=0.2), alpha=0.3) +
-  labs(title = "Topics's Sentiment Scores  of BankA") + 
-  xlab('Topic') + ylab('Sentiment Score')
+  labs(title = "Bank's Sentiment Scores") + 
+  xlab('Bank') + ylab('Sentiment Score')
 
 # barplot of average score
-meanscore = tapply(scores$score, scores$label, mean)
-df.plot = data.frame(label=names(meanscore), meanscore=meanscore)
-df.plot$labels <- reorder(df.plot$label, df.plot$meanscore)
+meanscore = tapply(scores$score, scores$bankid, mean)
+df.plot = data.frame(bankid=names(meanscore), meanscore=meanscore)
+df.plot$bankids <- reorder(df.plot$bankid, df.plot$meanscore)
 
-ggplot(df.plot, aes(x = factor(labels), y = meanscore, fill=labels)) +
+ggplot(df.plot, aes(x = factor(bankids), y = meanscore, fill=bankids)) +
   geom_bar(stat="identity") +
   scale_fill_manual(values=cols[order(df.plot$meanscore)]) +
-  labs(title = "Topics's Average Sentiment Score  of BankA") + 
-  xlab('Topic') + ylab('Average Score')  
+  labs(title = "Average Sentiment Score") + 
+  xlab('Bank') + ylab('Average Score') 
 ```
-
 
 
